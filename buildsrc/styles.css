@@ -264,3 +264,36 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-s
 /* بطاقة معلومات داخلية (بديل alert) */
 .inline-info{background:#eef4fb;border:1px solid #d4e1f1;border-right:4px solid var(--blue);border-radius:10px;padding:12px 14px;margin:0 0 8px;font-size:14.5px;line-height:1.95;color:#1f2d47;animation:fade .15s ease}
 .inline-info .wtxt{font-family:"Amiri","Traditional Arabic",serif;font-size:26px;color:var(--navy)}
+
+/* مصدر الإعراب — حقل بارز */
+.irab-source{background:#eef4fb;border:1px solid #d4e1f1;border-right:4px solid var(--blue);border-radius:10px;padding:10px 14px;margin:10px 0 12px;font-size:14px;line-height:1.8;color:#1f2d47}
+.irab-source-label{display:inline-block;background:var(--blue);color:#fff;border-radius:16px;padding:2px 12px;font-size:12px;font-weight:700;margin-left:6px}
+
+/* الإعراب المختصر تحت كل كلمة (وسم بديل عن «دائرة» المعجم) */
+.wunit{display:inline-block;text-align:center;vertical-align:top;margin:0 1px}
+.tags-on .ayah{line-height:2.9}
+.wtag{display:none;font-size:11px;font-weight:700;color:#fff;background:var(--mabni);border-radius:8px;padding:1px 7px;margin-top:4px;line-height:1.6;white-space:nowrap}
+.tags-on .wtag{display:block}
+.wtag[data-cat=raf]{background:var(--raf)}
+.wtag[data-cat=nasb]{background:var(--nasb)}
+.wtag[data-cat=jarr]{background:var(--jarr)}
+.wtag[data-cat=jazm]{background:var(--jazm)}
+.wtag[data-cat=mabni]{background:var(--mabni)}
+
+/* شريط دلالة الألوان — يظهر عند تشغيل «إظهار الألوان» أو «الإعراب المختصر» */
+.cat-legend{display:none;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:0 0 14px;box-shadow:var(--shadow);position:sticky;top:0;z-index:40}
+.cl-chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
+.cl-dot{width:14px;height:14px;border-radius:50%;display:inline-block;flex:0 0 14px}
+
+/* طيّ الآيات: إظهار المعنى والتفسير بالضغط (لتقصير الصفحة في السور الطويلة) */
+.collapsible .ayah{cursor:pointer}
+.vend{color:var(--gold);font-family:"Amiri","Traditional Arabic",serif;font-size:24px;margin:0 6px;vertical-align:middle}
+.verse-detail{display:none}
+.verse.open .verse-detail{display:block}
+.verse-toggle{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);color:var(--blue);font-size:13px;font-weight:700;cursor:pointer;user-select:none}
+.verse-toggle:hover{color:var(--navy)}
+.vt-close{display:none}
+.verse.open .vt-open{display:none}
+.verse.open .vt-close{display:inline}
+.vt-chevron{transition:transform .2s;font-size:11px}
+.verse.open .vt-chevron{transform:rotate(180deg)}

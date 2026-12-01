@@ -410,9 +410,9 @@
       clr.onclick=function(){ appConfirm("مسح كل أخطاء الإعراب من المراجعة؟", function(){ S.mistakes=[]; save(); renderSurahList(); }); };
       rv.appendChild(clr); g.appendChild(rv);
     }
-    // قائمة واحدة بترتيب المصحف (النبأ ٧٨ ← الناس ١١٤) — كتطبيق قرآن
+    // قائمة السور المتاحة للإعراب: الفاتحة ثم البقرة ثم جزء عمّ
     var band=el("div","level-band");
-    band.innerHTML="<div class='lv-head'><div class='lv-name'>جزء عمّ — بترتيب المصحف</div>"
+    band.innerHTML="<div class='lv-head'><div class='lv-name'>الفاتحة والبقرة وجزء عمّ</div>"
       +"<div class='lv-count'>"+ar(D.surahs.length)+" سورة</div></div>"
       +"<div class='lv-desc'>اضغط اسم السورة لتبدأ إعرابها كلمة‑كلمة. استخدم خانة البحث للوصول السريع لأي سورة.</div>";
     g.appendChild(band);

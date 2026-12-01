@@ -191,6 +191,9 @@
 
     var top=el("div","toolbar");
     var back=el("button","btn ghost","→ كل الدروس"); back.onclick=renderGrammarList; top.appendChild(back);
+    var reset=el("button","btn ghost","↺ إعادة تعيين التمارين");
+    reset.onclick=function(){ appConfirm("مسح إجاباتك في هذا الدرس والبدء من جديد؟", function(){ (ls.exercises||[]).forEach(function(_,i){ delete S.ex[ls.id+"-"+i]; delete S.exScore[ls.id+"-"+i]; }); save(); renderStats(); openLesson(ls.id); window.scrollTo(0,0); }); };
+    top.appendChild(reset);
     v.appendChild(top);
 
     var head=el("div","card");

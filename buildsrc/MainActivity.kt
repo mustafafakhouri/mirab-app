@@ -39,11 +39,18 @@ class MainActivity : AppCompatActivity() {
         // زر الرجوع يتنقّل داخل صفحات الويب أولًا
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (web.canGoBack()) {
-                    web.goBack()
-                } else {
-                    isEnabled = false
-                    onBackPressedDispatcher.onBackPressed()
+                // نسأل صفحة الويب: إن كانت ليست الرئيسية ترجع إليها وتُرجِع true، وإلا نخرج
+                web.evaluateJavascript(
+                    "(typeof window.mirabOnBack==='function' && window.mirabOnBack()===true)"
+                ) { res ->
+                    if (res != "true") {
+                        if (web.canGoBack()) {
+                            web.goBack()
+                        } else {
+                            isEnabled = false
+                            onBackPressedDispatcher.onBackPressed()
+                        }
+                    }
                 }
             }
         })

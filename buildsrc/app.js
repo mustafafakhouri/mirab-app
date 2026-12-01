@@ -256,15 +256,15 @@
 
     if(type==="reveal"){
       var ansHtml="<b>الإجابة:</b> "+colorize(q.answer||"")+(q.explain?("<br><b>السبب:</b> "+colorize(q.explain)):"");
-      if(S.ex[key]){ var d0=el("div","inline-info"); d0.innerHTML=ansHtml; wrap.appendChild(d0); }
-      else {
-        var rb=el("button","btn ghost","عرض الإجابة والتعليل"); rb.style.cssText="padding:8px 14px;font-size:14px;margin-top:4px";
-        rb.onclick=function(){
-          var d=el("div","inline-info"); d.innerHTML=ansHtml; wrap.insertBefore(d,rb.nextSibling); rb.remove();
-          if(!S.ex[key]){ S.ex[key]=true; S.exScore[key]=1; S.points+=1; touchStreak(); save(); renderStats(); updateLessonResult(); }
-        };
-        wrap.appendChild(rb);
-      }
+      var box=el("div","inline-info"); box.innerHTML=ansHtml; box.style.display="none";
+      var rb=el("button","btn ghost","عرض الإجابة والتعليل"); rb.style.cssText="padding:8px 14px;font-size:14px;margin-top:4px";
+      rb.onclick=function(){
+        var isOpen=box.style.display!=="none";
+        box.style.display=isOpen?"none":"block";
+        rb.textContent=isOpen?"عرض الإجابة والتعليل":"إخفاء الإجابة";
+        if(!isOpen && !S.ex[key]){ S.ex[key]=true; S.exScore[key]=1; S.points+=1; touchStreak(); save(); renderStats(); updateLessonResult(); }
+      };
+      wrap.appendChild(rb); wrap.appendChild(box);
       return wrap;
     }
 
@@ -659,6 +659,21 @@
     if(view==="practice")renderSurahList();
     window.scrollTo(0,0);
   }
+
+  // زرّ الرجوع في أندرويد: يرجع خطوة للخلف ثم إلى الرئيسية بدل إغلاق التطبيق
+  window.mirabOnBack=function(){
+    try{
+      var ov=document.getElementById("overlay");
+      if(ov && ov.classList.contains("show")){ closeModal(); return true; }
+      var lv=document.getElementById("lesson-view");
+      var gv=document.getElementById("view-grammar");
+      if(lv && gv && gv.classList.contains("active") && lv.style.display!=="none" && lv.innerHTML.trim()!==""){ renderGrammarList(); window.scrollTo(0,0); return true; }
+      var active=document.querySelector(".view.active");
+      var id=active?active.id:"";
+      if(id!=="view-home"){ show("home"); return true; }
+      return false;
+    }catch(e){ return false; }
+  };
 
   // ---------- init ----------
   document.addEventListener("DOMContentLoaded",function(){

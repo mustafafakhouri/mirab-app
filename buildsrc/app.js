@@ -452,40 +452,65 @@
 
     var top=el("div","toolbar");
     var back=el("button","btn ghost","→ كل السور"); back.onclick=renderSurahList; top.appendChild(back);
+    var catLegend=el("div","cat-legend");
+    D.legend.forEach(function(l){ var chip=el("span","cl-chip"); var dot=el("span","cl-dot"); dot.style.background=l.color; chip.appendChild(dot); chip.appendChild(document.createTextNode(l.label)); catLegend.appendChild(chip); });
+    function updateCatLegend(){ var w=$("#ayat-wrap"); var on=(w&&(w.classList.contains("colors-on")||w.classList.contains("tags-on"))); catLegend.style.display=on?"flex":"none"; if(on){ var h=document.querySelector("header.app"); catLegend.style.top=((h?h.offsetHeight:0))+"px"; } }
     var tgl=el("button","btn nav","إظهار الألوان");
-    tgl.onclick=function(){ var w=$("#ayat-wrap"); w.classList.toggle("colors-on"); tgl.textContent=w.classList.contains("colors-on")?"إخفاء الألوان":"إظهار الألوان"; };
+    tgl.onclick=function(){ var w=$("#ayat-wrap"); w.classList.toggle("colors-on"); tgl.textContent=w.classList.contains("colors-on")?"إخفاء الألوان":"إظهار الألوان"; updateCatLegend(); };
     top.appendChild(tgl);
+    var tgl2=el("button","btn ghost","إظهار الإعراب المختصر");
+    tgl2.onclick=function(){ var w=$("#ayat-wrap"); w.classList.toggle("tags-on"); tgl2.textContent=w.classList.contains("tags-on")?"إخفاء الإعراب المختصر":"إظهار الإعراب المختصر"; updateCatLegend(); };
+    top.appendChild(tgl2);
     v.appendChild(top);
+    catLegend.style.display="none"; v.appendChild(catLegend);
 
-    var head=el("div","card"); head.innerHTML="<h2>سورة "+curSurah.name+"</h2><p class='muted'>"+curSurah.intro+"</p><p class='muted'>اضغط أي كلمة لتُعربها بـ«السؤال الثلاثي».</p>";
+    var head=el("div","card"); head.innerHTML="<h2>سورة "+curSurah.name+"</h2><p class='muted'>"+curSurah.intro+"</p>"+(curSurah.source?"<div class='irab-source'><span class='irab-source-label'>مصدر الإعراب</span> "+curSurah.source+"</div>":"")+"<p class='muted'>اضغط أي كلمة لتُعربها بـ«السؤال الثلاثي».</p>";
     v.appendChild(head);
 
     var wrap=el("div"); wrap.id="ayat-wrap";
     curSurah.verses.forEach(function(verse,vi){
-      var vc=el("div","verse");
+      var vc=el("div","verse collapsible");
       var ay=el("div","ayah");
       verse.words.forEach(function(word,wi){
         var key=curSurah.id+"-"+vi+"-"+wi;
+        var unit=el("span","wunit");
         var sp=el("span","word"+(S.done[key]?" done":""));
         sp.setAttribute("data-cat",word.cat);
         sp.textContent=word.w;
-        sp.onclick=function(){ openQuiz(curSurah,vi,wi,sp); };
-        ay.appendChild(sp);
+        sp.onclick=function(e){ if(e&&e.stopPropagation)e.stopPropagation(); openQuiz(curSurah,vi,wi,sp); };
+        unit.appendChild(sp);
+        if(word.tag){ var tg=el("span","wtag"); tg.setAttribute("data-cat",word.cat); tg.textContent=word.tag; unit.appendChild(tg); }
+        ay.appendChild(unit);
       });
+      var vend=el("span","vend"); vend.textContent="﴿"+ar(vi+1)+"﴾"; ay.appendChild(vend);
       vc.appendChild(ay);
+
+      var detail=el("div","verse-detail");
       if(verse.bridge){
         var br=el("div","bridge"); br.innerHTML="<b>جسر المعنى:</b> "+verse.bridge;
-        vc.appendChild(br);
+        detail.appendChild(br);
       }
       var tafArr = window.MIRAB_TAFSIR && MIRAB_TAFSIR.bySurah[curSurah.id];
       var taf = tafArr && tafArr[vi];
       if(taf && taf !== (tafArr[vi-1]||"")){
         var tc=el("div","tafsir"); tc.innerHTML="<b>المعنى الإجمالي:</b> "+taf;
-        vc.appendChild(tc);
+        detail.appendChild(tc);
       } else if(taf){
         var tc2=el("div","tafsir tafsir-cont"); tc2.innerHTML="<span class='muted'>﴿المعنى مع الآية السابقة﴾</span>";
-        vc.appendChild(tc2);
+        detail.appendChild(tc2);
       }
+      var toggle=el("div","verse-toggle"); toggle.innerHTML="<span class='vt-open'>اضغط لإظهار الإعراب والمعنى</span><span class='vt-close'>إخفاء</span> <span class='vt-chevron'>▾</span>";
+      vc.appendChild(detail); vc.appendChild(toggle);
+      function toggleVerse(){
+        var willOpen = !vc.classList.contains("open");
+        if(willOpen){
+          var opened = wrap.querySelectorAll(".verse.open");
+          for(var oi=0; oi<opened.length; oi++){ if(opened[oi]!==vc) opened[oi].classList.remove("open"); }
+        }
+        vc.classList.toggle("open");
+      }
+      ay.onclick=function(e){ if(e&&e.target&&e.target.closest&&e.target.closest(".word")) return; toggleVerse(); };
+      toggle.onclick=toggleVerse;
       wrap.appendChild(vc);
     });
     v.appendChild(wrap);

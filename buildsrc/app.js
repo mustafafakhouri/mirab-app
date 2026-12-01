@@ -249,10 +249,24 @@
     var key=ls.id+"-"+qi;
     var type=q.type||"mc";
     var wrap=el("div","exq");
-    var tag = type==="tf"?"صح أو خطأ":(type==="order"?"رتّب":"اختيار");
+    var tag = type==="tf"?"صح أو خطأ":(type==="order"?"رتّب":(type==="reveal"?"سؤال":"اختيار"));
     wrap.appendChild(el("div","exq-q","<span class='q-type'>"+tag+"</span><b>"+(qi+1)+".</b> "+colorize(q.q)));
     var answered=!!S.ex[key];
     var hadWrong=false;
+
+    if(type==="reveal"){
+      var ansHtml="<b>الإجابة:</b> "+colorize(q.answer||"")+(q.explain?("<br><b>السبب:</b> "+colorize(q.explain)):"");
+      if(S.ex[key]){ var d0=el("div","inline-info"); d0.innerHTML=ansHtml; wrap.appendChild(d0); }
+      else {
+        var rb=el("button","btn ghost","عرض الإجابة والتعليل"); rb.style.cssText="padding:8px 14px;font-size:14px;margin-top:4px";
+        rb.onclick=function(){
+          var d=el("div","inline-info"); d.innerHTML=ansHtml; wrap.insertBefore(d,rb.nextSibling); rb.remove();
+          if(!S.ex[key]){ S.ex[key]=true; S.exScore[key]=1; S.points+=1; touchStreak(); save(); renderStats(); updateLessonResult(); }
+        };
+        wrap.appendChild(rb);
+      }
+      return wrap;
+    }
 
     if(type==="tf"){
       var row=el("div","exq-opts tf");
